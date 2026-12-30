@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-korpi",
-  "version": "0.1.0",
-  "description": "Create and track Korpi video clips, start workflows when videos finish, and browse multi-scene formats in n8n.",
+  "version": "0.2.0",
+  "description": "Create full Korpi videos by niche and topic or short clips from prompts. Start n8n workflows when videos finish.",
   "license": "MIT",
   "homepage": "https://korpi.ai",
   "keywords": ["n8n-community-node-package", "korpi", "video"],

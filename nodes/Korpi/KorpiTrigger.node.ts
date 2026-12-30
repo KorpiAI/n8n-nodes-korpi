@@ -15,7 +15,7 @@ export class KorpiTrigger implements INodeType {
 		icon: { light: 'file:korpi.svg', dark: 'file:korpi.dark.svg' },
 		group: ['trigger'],
 		version: 1,
-		description: 'Start a workflow when a Korpi video finishes',
+		description: 'Start a workflow when a Korpi niche video or short clip finishes successfully',
 		defaults: { name: 'Korpi Trigger' },
 		polling: true,
 		subtitle: '={{$parameter["event"]}}',

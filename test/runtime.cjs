@@ -9,9 +9,11 @@ function runtime(httpRequestWithAuthentication, state = {}) {
 	const trigger = new KorpiTrigger();
 	const context = {
 		helpers: { httpRequestWithAuthentication },
-		getNode: () => ({ name: 'Korpi', type: 'n8n-nodes-korpi.korpi', typeVersion: 1 }),
+		getNode: () => ({ name: 'Korpi', type: 'n8n-nodes-korpi.korpi', typeVersion: 2 }),
 	};
 	return {
+		description: node.description,
+		loadNiches: () => node.methods.loadOptions.getNiches.call(context),
 		execute: (params, continueOnFail = false) =>
 			node.execute.call({
 				...context,

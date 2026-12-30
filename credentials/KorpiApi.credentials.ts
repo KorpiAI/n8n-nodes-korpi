@@ -12,7 +12,7 @@ export class KorpiApi implements ICredentialType {
 		light: 'file:../nodes/Korpi/korpi.svg',
 		dark: 'file:../nodes/Korpi/korpi.dark.svg',
 	} as const;
-	documentationUrl = 'https://korpi.ai/account#connections';
+	documentationUrl = 'https://korpi.ai/integrations/automations';
 	properties: INodeProperties[] = [
 		{
 			displayName: 'Personal Token',
@@ -21,7 +21,8 @@ export class KorpiApi implements ICredentialType {
 			typeOptions: { password: true },
 			required: true,
 			default: '',
-			description: 'Create a personal token in your Korpi account under Connections',
+			description:
+				'Create a personal token under Account → Connections. It includes niche:generate for full videos and video:generate for clips and can also access other Korpi tools.',
 		},
 	];
 
