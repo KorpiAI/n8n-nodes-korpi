@@ -255,11 +255,13 @@ test('smoke runs a full workflow with consent and looks up either kind of existi
 		videoUrl: result.videoUrl,
 		finishedAt: result.finishedAt,
 	};
-	for (const [video, existing] of [
+	for (const [video, existing, retry] of [
 		[result, false],
 		[result, true],
+		[result, false, true],
 		[clipResult, false],
 		[clipResult, true],
+		[clipResult, false, true],
 	]) {
 		let created = false;
 		let polls = 0;
@@ -280,6 +282,7 @@ test('smoke runs a full workflow with consent and looks up either kind of existi
 					assert.equal(body.confirmIncludedCredits, true);
 				}
 				created = true;
+				if (retry) return video;
 				return { id: video.id, status: 'queued', progress: 0 };
 			}
 			assert.equal(method, 'GET');
@@ -287,7 +290,7 @@ test('smoke runs a full workflow with consent and looks up either kind of existi
 			if (url === base + '/niches') return [niche];
 			if (url === base + '/videos/finished') {
 				polls++;
-				return created || existing ? [clipResult, { ...clipResult, id: result.id }] : [];
+				return created || existing || retry ? [clipResult, { ...clipResult, id: result.id }] : [];
 			}
 			assert.equal(url, base + '/videos/' + video.id);
 			return video;

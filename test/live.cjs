@@ -42,7 +42,8 @@ async function smoke(send, mode, value, requestId, confirmation) {
 		);
 	}
 	const { baseURL, url } = credential.test.request;
-	const { poll, execute } = runtime(send, mode === '--video' ? { ids: [] } : {});
+	const history = mode === '--video' ? { ids: [] } : {};
+	const { poll, execute } = runtime(send, history);
 	const me = await send(credential.name, { ...credential.test.request, url: baseURL + url });
 	assert(me.id && me.label, 'Expected an account ID and label');
 	const [niches] = await execute([{ operation: 'listNiches' }]);
@@ -83,6 +84,7 @@ async function smoke(send, mode, value, requestId, confirmation) {
 		]);
 		assert(json.id && json.status);
 		id = json.id;
+		if (json.status === 'succeeded') history.ids = history.ids.filter((seen) => seen !== id);
 	}
 	const deadline = Date.now() + 30 * 60 * 1000;
 	do {
